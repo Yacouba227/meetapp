@@ -63,7 +63,7 @@ export default function Footer() {
                       href={link.href} 
                       className="text-zinc-500 hover:text-blue-400 transition-colors flex items-center gap-2 group"
                     >
-                      {link.icon && <link.icon size={16} />}
+                      {"icon" in link && link.icon && <link.icon size={16} />}
                       <span>{link.name}</span>
                     </Link>
                   </li>
