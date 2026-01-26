@@ -1,13 +1,19 @@
 "use client";
 
 import Link from "next/link";
-import { Video } from "lucide-react";
-import Button from "./ui/Button"; // Utilise ton nouveau bouton !
+import { Video, LogIn, User, LogOut } from "lucide-react";
+import Button from "./ui/Button";
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
+import useUser from "@/hooks/useUser";
+import { useAuth } from "@/hooks/useAuth";
+import { useRouter } from "next/navigation";
 
 export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
+  const { user, isAuthenticated } = useUser();
+  const { logout } = useAuth();
+  const router = useRouter();
 
   // Petit effet pour changer l'opacité au scroll
   useEffect(() => {
@@ -17,6 +23,11 @@ export default function Header() {
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  const handleLogout = async () => {
+    await logout();
+    router.push("/");
+  };
 
   return (
     <header 
@@ -58,12 +69,38 @@ export default function Header() {
 
         {/* Action Buttons */}
         <div className="flex items-center gap-3">
-          <Button variant="ghost" size="sm" href="/join" className="hidden sm:flex">
-            Sign In
-          </Button>
-          <Button variant="primary" size="sm" href="/join">
-            Start a meeting
-          </Button>
+          {isAuthenticated ? (
+            // User is logged in
+            <div className="flex items-center gap-3">
+              <div className="hidden sm:flex items-center gap-2 text-zinc-300 text-sm">
+                <User className="w-4 h-4" />
+                <span>Hi, {user?.name}</span>
+              </div>
+              <Button 
+                variant="ghost" 
+                size="sm" 
+                onClick={handleLogout}
+                className="flex items-center gap-2"
+              >
+                <LogOut className="w-4 h-4" />
+                <span className="hidden sm:inline">Logout</span>
+              </Button>
+              <Button variant="primary" size="sm" href="/join">
+                Start a meeting
+              </Button>
+            </div>
+          ) : (
+            // User is not logged in
+            <>
+              <Button variant="ghost" size="sm" href="/join" className="hidden sm:flex">
+                <LogIn className="w-4 h-4 mr-2" />
+                Sign In
+              </Button>
+              <Button variant="primary" size="sm" href="/join">
+                Start a meeting
+              </Button>
+            </>
+          )}
         </div>
       </div>
     </header>

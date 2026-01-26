@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
+import AuthInitializer from "@/components/AuthInitializer";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -8,7 +9,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "ZegoMeet | Smooth Video Collaboration",
+  title: "meetAPP",
   description:
     "Next-generation video meetings powered by Zegocloud. Fast, secure, and professional.",
   icons: {
@@ -41,7 +42,9 @@ export default function RootLayout({
       >
         {/* Layout global prêt pour navbar/footer persistants */}
         <div className="min-h-screen flex flex-col">
-          {children}
+          <AuthInitializer>
+            {children}
+          </AuthInitializer>
         </div>
       </body>
     </html>

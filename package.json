@@ -10,17 +10,25 @@
   },
   "dependencies": {
     "@sku-lib/utils": "^1.1.1",
+    "@types/bcrypt": "^6.0.0",
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/jsonwebtoken": "^9.0.10",
     "@zegocloud/zego-uikit-prebuilt": "^2.17.2",
+    "bcrypt": "^6.0.0",
+    "better-sqlite3": "^12.6.2",
     "clsx": "^2.1.1",
+    "cookie": "^1.1.1",
     "framer-motion": "^12.27.4",
+    "jsonwebtoken": "^9.0.3",
     "lucide-react": "^0.562.0",
     "next": "^14.2.35",
     "next-cloudinary": "^6.17.5",
     "react": "^18",
     "react-dom": "^18",
+    "sqlite3": "^5.1.7",
     "tailwind-merge": "^3.4.0",
     "uuid": "^10.0.0",
-    "zustand": "^4.5.4"
+    "zustand": "^4.5.7"
   },
   "devDependencies": {
     "@types/node": "^25.0.9",
